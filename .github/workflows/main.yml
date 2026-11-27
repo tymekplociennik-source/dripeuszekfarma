@@ -29,4 +29,3 @@ jobs:
         with:
           name: DripeuszekFarm
           path: ${{ steps.find.outputs.dir }}/build/libs/*.jar
-          
