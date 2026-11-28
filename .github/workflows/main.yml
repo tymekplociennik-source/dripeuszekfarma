@@ -17,10 +17,14 @@ jobs:
       - name: Znajdz projekt farmy
         id: find
         run: |
-          F=$(grep -rl "DRIPEUSZEKFARM-V2" --include=FarmBot.java . | head -n1)
-          if [ -z "$F" ]; then F=$(find . -name FarmBot.java | head -n1); fi
+          F=$(grep -rl "depositSlots" --include=FarmBot.java . | head -n1)
+          if [ -z "$F" ]; then
+            echo "::error::Nie ma NOWEJ wersji FarmBot.java w repo. Wrzuc folder dripeuszekfarm z najnowszego zipa."
+            find . -name FarmBot.java -exec wc -l {} \;
+            exit 1
+          fi
+          echo "Plik: $F ($(wc -l < "$F") linii)"
           DIR=$(echo "$F" | sed 's#/src/main/java/.*##')
-          echo "Projekt: $DIR"
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
       - name: Build
         working-directory: ${{ steps.find.outputs.dir }}
